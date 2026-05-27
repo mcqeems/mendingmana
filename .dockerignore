@@ -1,0 +1,21 @@
+node_modules
+.next
+out
+.env
+.env*.local
+.git
+.gitignore
+.dockerignore
+Dockerfile
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Spec and local guidelines
+mendingmana-spec.md
+AGENTS.md
+DESIGN.md
+task.md
+implementation_plan.md
+walkthrough.md
