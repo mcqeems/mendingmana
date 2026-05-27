@@ -37,10 +37,10 @@ export default function LastResultCard() {
   return (
     <div
       onClick={handleClick}
-      className="w-full bg-white text-black border-4 border-black p-5 shadow-neo hover:shadow-neo-hover hover:-translate-x-1 hover:-translate-y-1 active:translate-x-0.5 active:translate-y-0.5 transition-neo cursor-pointer select-none relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4 -rotate-1 group mt-2"
+      className="w-full bg-white text-black border-4 border-black px-5 py-7 shadow-neo hover:shadow-neo-hover hover:-translate-x-1 hover:-translate-y-1 active:translate-x-0.5 active:translate-y-0.5 transition-neo cursor-pointer select-none relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4 -rotate-1 group mt-2"
     >
       <div className="absolute top-0 left-0 bg-neo-purple text-white border-b-2 border-r-2 border-black px-3 py-0.5 font-mono text-[9px] font-black uppercase">
-        🔍 RIWAYAT ROAST TERAKHIR
+        🔍 RIWAYAT TERAKHIR
       </div>
 
       <div className="flex flex-col md:flex-row items-start md:items-center gap-4 w-full md:w-auto mt-2 md:mt-0">
@@ -63,12 +63,14 @@ export default function LastResultCard() {
         {/* Sarcasm Gauge representation */}
         <div className="flex items-center gap-2">
           <span className="font-mono text-xs font-black text-zinc-500 uppercase">SKOR IMPULSIF:</span>
-          <span className={`font-mono font-black text-sm px-2 py-0.5 border-2 border-black ${getScoreColor(lastResult.sarcasm_score)}`}>
+          <span
+            className={`font-mono font-black text-sm px-2 py-0.5 border-2 border-black ${getScoreColor(lastResult.sarcasm_score)}`}
+          >
             {lastResult.sarcasm_score}%
           </span>
         </div>
 
-        <button className="bg-neo-lime text-black border-2 border-black p-1.5 hover:scale-105 transition-all font-archivo text-[10px] uppercase font-black tracking-tight flex items-center gap-1 group-hover:bg-neo-orange group-hover:text-white transition-neo">
+        <button className="bg-neo-lime text-black border-2 border-black p-1.5 hover:scale-105 transition-all font-archivo text-[10px] uppercase font-black tracking-tight flex items-center gap-1 group-hover:bg-neo-orange group-hover:text-white transition-neo cursor-pointer">
           <span>LIHAT DETAIL</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
         </button>

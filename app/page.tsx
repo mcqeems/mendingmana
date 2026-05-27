@@ -1,6 +1,18 @@
 import RemDarurat from "@/components/rem-darurat";
 import UploadZone from "@/components/upload-zone";
-import { Flame, Landmark, HeartCrack, Volume2, ShieldAlert, Drumstick, Coffee, Soup, Coins, Utensils } from "lucide-react";
+import LastResultCard from "@/components/last-result-card";
+import {
+  Flame,
+  Landmark,
+  HeartCrack,
+  Volume2,
+  ShieldAlert,
+  Drumstick,
+  Coffee,
+  Soup,
+  Coins,
+  Utensils,
+} from "lucide-react";
 
 export default function Home() {
   return (
@@ -172,6 +184,11 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* ROW 3: LAST RESULT RECAP */}
+        <section className="w-full">
+          <LastResultCard />
+        </section>
       </main>
 
       {/* FOOTER SECTION */}
@@ -182,7 +199,8 @@ export default function Home() {
             Built for #JuaraVibeCoding Submission. No wallet was harmed during roasting.
           </p>
         </div>
-        <div className="flex gap-2">
+        <p className="font-mono text-[10px] text-zinc-400 font-semibold mt-1">By Mcqeems.</p>
+        {/* <div className="flex gap-2">
           <a
             href="https://github.com"
             target="_blank"
@@ -196,7 +214,7 @@ export default function Home() {
           >
             Lapor Polisi Tabungan
           </a>
-        </div>
+        </div> */}
       </footer>
     </div>
   );

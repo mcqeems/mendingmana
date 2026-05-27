@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { playRetroSound } from "@/lib/audio";
 import { VibeCheckResponse } from "@/app/api/vibe-check/route";
 import ShareButton from "@/components/share-button";
+import { getFoodIcon } from "@/lib/food-icons";
 import {
   Flame,
   RefreshCw,
@@ -13,9 +14,6 @@ import {
   HelpCircle,
   ChevronRight,
   Coins,
-  Drumstick,
-  Coffee,
-  Soup,
   FileDown,
 } from "lucide-react";
 
@@ -49,7 +47,7 @@ export default function BentoResult({ data }: BentoResultProps) {
       const Html = (await import("react-pdf-html")).default;
       const ReactPDFDocument = (await import("@react-pdf/renderer")).Document;
       const ReactPDFPage = (await import("@react-pdf/renderer")).Page;
-      
+
       // Clean function to strip emojis and corrupt glyphs from PDF texts (Helvetica font constraints)
       const cleanText = (text: string): string => {
         if (!text) return "";
@@ -212,7 +210,7 @@ export default function BentoResult({ data }: BentoResultProps) {
     <!-- BRAND HEADER -->
     <div class="brand-box">
       <h1 class="brand-title">Mending<span>Mana</span>.ai</h1>
-      <div class="brand-subtitle">Laporan Hasil Intervensi Finansial & Roasting Komedi</div>
+      <div class="brand-subtitle">Laporan Hasil Intervensi Finansial & Roasting</div>
     </div>
 
     <!-- PRODUCT DETAILS -->
@@ -228,13 +226,13 @@ export default function BentoResult({ data }: BentoResultProps) {
         <td style="width: 33%; padding-right: 10px; border: none; vertical-align: top;">
           <div class="score-circle">
             <div class="score-label">Skor Impulsif</div>
-            <div class="score-number" style="color: ${data.sarcasm_score >= 80 ? '#FF1744' : data.sarcasm_score >= 50 ? '#FF3D00' : '#059669'}">${data.sarcasm_score}%</div>
-            <div class="score-label" style="font-size: 7px; color: ${data.sarcasm_score >= 80 ? '#FF1744' : data.sarcasm_score >= 50 ? '#FF3D00' : '#059669'}">${data.sarcasm_score >= 80 ? 'KRITIS' : data.sarcasm_score >= 50 ? 'RAGU-RAGU' : 'TOLERANSI'}</div>
+            <div class="score-number" style="color: ${data.sarcasm_score >= 80 ? "#FF1744" : data.sarcasm_score >= 50 ? "#FF3D00" : "#059669"}">${data.sarcasm_score}%</div>
+            <div class="score-label" style="font-size: 7px; color: ${data.sarcasm_score >= 80 ? "#FF1744" : data.sarcasm_score >= 50 ? "#FF3D00" : "#059669"}">${data.sarcasm_score >= 80 ? "SAKIT LU" : data.sarcasm_score >= 50 ? "AGAK MAKSA" : "BOLEH LAH"}</div>
           </div>
         </td>
         <td style="width: 67%; border: none; vertical-align: top;">
           <div class="roast-box">
-            "${cleanText(data.tamparan_sarkas).replace(/"/g, '&quot;')}"
+            "${cleanText(data.tamparan_sarkas).replace(/"/g, "&quot;")}"
           </div>
         </td>
       </tr>
@@ -357,7 +355,9 @@ export default function BentoResult({ data }: BentoResultProps) {
     </style>
   </head>
   <body>
-    ${data.paylater_doom ? `
+    ${
+      data.paylater_doom
+        ? `
     <div class="paylater-card">
       <div class="section-title">Laporan Kepunahan Finansial Paylater (${data.paylater_doom.months} Bulan)</div>
       
@@ -394,10 +394,12 @@ export default function BentoResult({ data }: BentoResultProps) {
 
       <div class="doom-prediction">
         PREDIKSI MASA DEPAN KEUANGANMU:<br/>
-        "${cleanText(data.paylater_doom.doom_prediction).replace(/"/g, '&quot;')}"
+        "${cleanText(data.paylater_doom.doom_prediction).replace(/"/g, "&quot;")}"
       </div>
     </div>
-    ` : ''}
+    `
+        : ""
+    }
 
     <!-- FOOTER SIGNATURE -->
     <div class="footer">
@@ -412,13 +414,17 @@ export default function BentoResult({ data }: BentoResultProps) {
         <ReactPDFDocument title={`Laporan Dosa Finansial - ${data.nama_barang}`}>
           {/* PAGE 1: Core Report Infographics */}
           <ReactPDFPage size="A4" style={{ backgroundColor: "#F5F2EB", padding: 20 }}>
-            <Html style={{ fontSize: 10 }} resetStyles={false}>{htmlPage1}</Html>
+            <Html style={{ fontSize: 10 }} resetStyles={false}>
+              {htmlPage1}
+            </Html>
           </ReactPDFPage>
-          
+
           {/* PAGE 2: Paylater Doom Details (Only rendered if Paylater was checked) */}
           {data.paylater_doom && (
             <ReactPDFPage size="A4" style={{ backgroundColor: "#F5F2EB", padding: 20 }}>
-              <Html style={{ fontSize: 10 }} resetStyles={false}>{htmlPage2}</Html>
+              <Html style={{ fontSize: 10 }} resetStyles={false}>
+                {htmlPage2}
+              </Html>
             </ReactPDFPage>
           )}
         </ReactPDFDocument>
@@ -426,7 +432,7 @@ export default function BentoResult({ data }: BentoResultProps) {
 
       // 5. Generate standard Blob from the react-pdf tree
       const blobInstance = await pdf(docElement).toBlob();
-      
+
       // 6. Download the Blob using browser APIs
       const url = URL.createObjectURL(blobInstance);
       const link = document.createElement("a");
@@ -437,7 +443,7 @@ export default function BentoResult({ data }: BentoResultProps) {
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      
+
       playRetroSound("success");
     } catch (err) {
       playRetroSound("buzz");
@@ -486,259 +492,237 @@ export default function BentoResult({ data }: BentoResultProps) {
         className="col-span-1 md:col-span-12 grid grid-cols-1 md:grid-cols-12 gap-6 bg-neo-creme p-4 md:p-6 border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] relative"
       >
         {/* HEADER CARD: Item Scanned & Price */}
-      <motion.div
-        variants={itemVariants}
-        className="col-span-1 md:col-span-12 bg-white text-black border-4 border-black px-6 py-8 shadow-neo flex flex-col md:flex-row md:items-center justify-between gap-4 -rotate-1 relative overflow-hidden"
-      >
-        <div className="absolute top-0 left-0 bg-neo-purple text-white border-b-4 border-r-4 border-black px-4 py-1 font-mono text-[9px] font-black uppercase">
-          BARANG BUKTI
-        </div>
-
-        <div className="mt-2 md:mt-0">
-          <p className="font-mono text-xs text-zinc-500 font-bold uppercase tracking-widest">BERHASIL DI-ROAST:</p>
-          <h2 className="font-archivo text-3xl md:text-4xl tracking-tighter uppercase leading-none mt-1">
-            {data.nama_barang}
-          </h2>
-        </div>
-
-        <div className="bg-black text-neo-lime border-4 border-black p-4 font-mono font-black text-2xl md:text-3xl text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,0.15)] md:rotate-2">
-          {data.harga_formatted}
-        </div>
-      </motion.div>
-
-      {/* TILE 1: Sarcasm Score Meter (Left 4 columns) */}
-      <motion.div
-        variants={itemVariants}
-        className="col-span-1 md:col-span-4 bg-white text-black border-4 border-black p-6 shadow-neo flex flex-col items-center justify-center text-center relative"
-      >
-        <div className="absolute top-0 right-0 bg-black text-white border-b-4 border-l-4 border-black px-3 py-1 font-mono text-[9px] font-black uppercase">
-          IMPULSIVE SCORE
-        </div>
-
-        <h3 className="font-archivo text-lg uppercase tracking-tight mb-4 mt-2">SKOR IMPULSIF</h3>
-
-        {/* Chunky neo-brutalist custom circular gauge progress representation */}
-        <div className="relative w-40 h-40 flex items-center justify-center border-4 border-black bg-zinc-50 shadow-[4px_4px_0px_0px_#000000] rounded-none mb-4">
-          <div className="absolute inset-2 border-4 border-dashed border-black rounded-none" />
-
-          {/* Dynamic color fill box that shifts height depending on score */}
-          <div
-            className={`absolute bottom-0 left-0 right-0 transition-all duration-1000 ${getScoreColor(data.sarcasm_score)}`}
-            style={{ height: `${data.sarcasm_score}%` }}
-          />
-
-          <span className="relative font-mono font-black text-5xl md:text-6xl tracking-tighter mix-blend-difference text-white z-10 select-none">
-            {data.sarcasm_score}%
-          </span>
-        </div>
-
-        <div className="font-mono text-xs text-zinc-500 font-bold">
-          {data.sarcasm_score >= 80 ? (
-            <span className="text-neo-red uppercase font-black tracking-wider animate-pulse flex items-center gap-1 justify-center">
-              <AlertTriangle className="w-4 h-4" /> SERET DOMPET LU ADANYA!
-            </span>
-          ) : data.sarcasm_score >= 50 ? (
-            <span className="text-neo-orange uppercase font-black tracking-wider">⚠️ AGAK MAKSA SIH</span>
-          ) : (
-            <span className="text-emerald-600 uppercase font-black tracking-wider">✅ AMAN AJA INI MAH</span>
-          )}
-        </div>
-      </motion.div>
-
-      {/* TILE 2: Sarcasm Reality check review (Right 8 columns) */}
-      <motion.div
-        variants={itemVariants}
-        className="col-span-1 md:col-span-8 bg-white text-black border-4 border-black p-6 md:p-8 shadow-neo flex flex-col justify-between relative md:rotate-1"
-      >
-        <div className="absolute top-0 right-0 bg-neo-lime text-black border-b-4 border-l-4 border-black px-4 py-1 font-mono text-[9px] font-black uppercase">
-          TAMPARAN REALITA
-        </div>
-
-        <div className="mb-6 mt-4">
-          {/* Rotated Slanted Sticker declaration */}
-          <div
-            className={`inline-block border-4 border-black px-4 py-1.5 font-archivo text-sm uppercase font-black text-white ${getStickerColor(data.sarcasm_score)} shadow-[4px_4px_0px_0px_#000000] -rotate-3 mb-5`}
-          >
-            ✨ {data.vibe_status} ✨
-          </div>
-
-          <div className="bg-black text-white border-4 border-black p-5 font-mono text-sm md:text-base md:leading-relaxed font-bold relative min-h-[120px]">
-            {/* Speach bubble pointer triangle */}
-            <div className="absolute -left-4 top-8 w-0 h-0 border-t-[10px] border-t-transparent border-r-[16px] border-r-black border-b-[10px] border-b-transparent hidden md:block" />
-            "{data.tamparan_sarkas}"
-          </div>
-        </div>
-
-        <div className="font-mono text-[10px] text-zinc-500 font-bold flex items-center justify-between">
-          <span>🎯 KATEGORI DOSA: GEN-Z DISASTER</span>
-          <span>INDONESIAN CONTEXT APPLIED</span>
-        </div>
-      </motion.div>
-
-      {/* TILE 3: Food Equivalents list cards (Full 12 columns in grid layout) */}
-      <motion.div
-        variants={itemVariants}
-        className="col-span-1 md:col-span-12 bg-white text-black border-4 border-black p-6 shadow-neo"
-      >
-        <h3 className="font-archivo text-xl md:text-2xl uppercase text-black tracking-tight mb-6 text-center select-none border-b-4 border-dashed border-black pb-4">
-          🍲 MENDING BELI MAKANAN LOKAL COY!
-        </h3>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {/* AYAM GEPREK CARD */}
-          <div className="bg-neo-creme text-black border-4 border-black p-5 shadow-neo hover:-translate-y-1 transition-all select-none">
-            <div className="flex justify-between items-start">
-              <span className="font-archivo text-xs uppercase tracking-wider text-zinc-500">
-                {data.equivalent_names?.ayam_geprek || "AYAM GEPREK"}
-              </span>
-              <span className="bg-neo-lime px-2 py-0.5 border border-black font-mono text-[9px] font-bold">
-                @Rp{(data.equivalent_prices?.ayam_geprek || 15000).toLocaleString("id-ID")}
-              </span>
-            </div>
-
-            <div className="my-4 flex items-center justify-between">
-              {/* Animated Drumstick Icon */}
-              <div className="bg-neo-orange p-3 border-2 border-black rounded-none">
-                <Drumstick className="w-10 h-10 text-white" strokeWidth={2.5} />
-              </div>
-              <div className="text-right">
-                <span className="font-mono font-black text-4xl md:text-5xl tracking-tighter">
-                  {data.equivalent_lokal.ayam_geprek}
-                </span>
-                <span className="font-mono text-xs font-bold block text-zinc-500 uppercase leading-none mt-1">
-                  PORSI
-                </span>
-              </div>
-            </div>
-            <p className="font-mono text-[10px] text-zinc-600 font-bold border-t border-dashed border-black pt-2 text-center leading-snug">
-              Bisa buat porsi {data.equivalent_names?.ayam_geprek || "Ayam Geprek"} selama {data.equivalent_lokal.ayam_geprek} hari penuh!
-            </p>
-          </div>
-
-          {/* ES KOPI SUSU CARD */}
-          <div className="bg-neo-creme text-black border-4 border-black p-5 shadow-neo hover:-translate-y-1 transition-all select-none">
-            <div className="flex justify-between items-start">
-              <span className="font-archivo text-xs uppercase tracking-wider text-zinc-500">
-                {data.equivalent_names?.kopi_susu || "ES KOPI SUSU"}
-              </span>
-              <span className="bg-neo-purple text-white px-2 py-0.5 border border-black font-mono text-[9px] font-bold">
-                @Rp{(data.equivalent_prices?.kopi_susu || 8000).toLocaleString("id-ID")}
-              </span>
-            </div>
-
-            <div className="my-4 flex items-center justify-between">
-              {/* Cup Coffee Icon */}
-              <div className="bg-neo-purple p-3 border-2 border-black rounded-none">
-                <Coffee className="w-10 h-10 text-white" strokeWidth={2.5} />
-              </div>
-              <div className="text-right">
-                <span className="font-mono font-black text-4xl md:text-5xl tracking-tighter">
-                  {data.equivalent_lokal.kopi_susu}
-                </span>
-                <span className="font-mono text-xs font-bold block text-zinc-500 uppercase leading-none mt-1">CUP</span>
-              </div>
-            </div>
-            <p className="font-mono text-[10px] text-zinc-600 font-bold border-t border-dashed border-black pt-2 text-center leading-snug">
-              Bisa menyuplai {data.equivalent_names?.kopi_susu || "Es Kopi Susu"} sebanyak {data.equivalent_lokal.kopi_susu} cup kafein!
-            </p>
-          </div>
-
-          {/* SEBLAK KOMPLIT CARD */}
-          <div className="bg-neo-creme text-black border-4 border-black p-5 shadow-neo hover:-translate-y-1 transition-all select-none">
-            <div className="flex justify-between items-start">
-              <span className="font-archivo text-xs uppercase tracking-wider text-zinc-500">
-                {data.equivalent_names?.seblak || "SEBLAK KOMPLIT"}
-              </span>
-              <span className="bg-neo-orange text-white px-2 py-0.5 border border-black font-mono text-[9px] font-bold">
-                @Rp{(data.equivalent_prices?.seblak || 12000).toLocaleString("id-ID")}
-              </span>
-            </div>
-
-            <div className="my-4 flex items-center justify-between">
-              {/* Bowl Icon */}
-              <div className="bg-neo-lime p-3 border-2 border-black rounded-none">
-                <Soup className="w-10 h-10 text-black" strokeWidth={2.5} />
-              </div>
-              <div className="text-right">
-                <span className="font-mono font-black text-4xl md:text-5xl tracking-tighter">
-                  {data.equivalent_lokal.seblak}
-                </span>
-                <span className="font-mono text-xs font-bold block text-zinc-500 uppercase leading-none mt-1">
-                  PORSI
-                </span>
-              </div>
-            </div>
-            <p className="font-mono text-[10px] text-zinc-600 font-bold border-t border-dashed border-black pt-2 text-center leading-snug">
-              Bisa menyelamatkan nafsu makan {data.equivalent_names?.seblak || "Seblak Komplit"} sebanyak {data.equivalent_lokal.seblak} porsi!
-            </p>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* TILE 4: PAYLATER DOOM SIMULATION SHEET (Conditional) */}
-      {data.paylater_doom && (
         <motion.div
           variants={itemVariants}
-          className="col-span-1 md:col-span-12 bg-white text-black border-4 border-black p-6 shadow-neo relative overflow-hidden"
+          className="col-span-1 md:col-span-12 bg-white text-black border-4 border-black px-6 py-8 shadow-neo flex flex-col md:flex-row md:items-center justify-between gap-4 -rotate-1 relative overflow-hidden"
         >
-          {/* Doom loop stripe background */}
-          <div className="absolute top-0 right-0 bg-neo-orange text-white border-b-4 border-l-4 border-black px-4 py-1 font-mono text-[9px] font-black uppercase tracking-wider animate-pulse">
-            🚨 LAPORAN KEPUNAHAN FINANSIAL
+          <div className="absolute top-0 left-0 bg-neo-purple text-white border-b-4 border-r-4 border-black px-4 py-1 font-mono text-[9px] font-black uppercase">
+            BARANG BUKTI
           </div>
 
-          <h3 className="font-archivo text-xl md:text-2xl uppercase tracking-tight mb-4 mt-2 flex items-center gap-1.5 text-neo-orange leading-none">
-            💸 DETIL PAYLATER DOOM LOOP ({data.paylater_doom.months} Bulan)
-          </h3>
+          <div className="mt-2 md:mt-0">
+            <p className="font-mono text-xs text-zinc-500 font-bold uppercase tracking-widest">BERHASIL DI-ROAST:</p>
+            <h2 className="font-archivo text-3xl md:text-4xl tracking-tighter uppercase leading-none mt-1">
+              {data.nama_barang}
+            </h2>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-            {/* Left table stats 5 columns */}
-            <div className="md:col-span-5 bg-zinc-50 border-4 border-black p-4 font-mono text-xs shadow-[4px_4px_0px_0px_#000000]">
-              <div className="flex justify-between border-b-2 border-black pb-2 mb-2 font-black text-[11px] text-zinc-500 uppercase">
-                <span>RINCIAN BIAYA</span>
-                <span>NOMINAL</span>
-              </div>
-              <div className="space-y-1.5 font-bold">
-                <div className="flex justify-between">
-                  <span>Harga Pokok:</span>
-                  <span>{data.harga_formatted}</span>
-                </div>
-                <div className="flex justify-between text-neo-orange">
-                  <span>Admin Platform (10%):</span>
-                  <span>Rp{data.paylater_doom.admin_fee.toLocaleString("id-ID")}</span>
-                </div>
-                <div className="flex justify-between text-neo-orange">
-                  <span>Bunga Flat (4%/bln):</span>
-                  <span>Rp{data.paylater_doom.total_interest.toLocaleString("id-ID")}</span>
-                </div>
-                <div className="flex justify-between border-t-2 border-dashed border-black pt-2 font-black text-sm">
-                  <span>TOTAL UTANG:</span>
-                  <span>Rp{data.paylater_doom.total_payment.toLocaleString("id-ID")}</span>
-                </div>
-              </div>
-
-              <div className="mt-4 bg-black text-neo-lime border-2 border-black p-2.5 text-center text-xs font-black uppercase flex items-center justify-center gap-1">
-                <Coins className="w-4 h-4 text-neo-lime shrink-0" />
-                CICILAN: Rp{data.paylater_doom.monthly_payment.toLocaleString("id-ID")}/BLN
-              </div>
-            </div>
-
-            {/* Right predictions 7 columns */}
-            <div className="md:col-span-7 h-full flex flex-col justify-between">
-              <div className="bg-neo-red text-white border-4 border-black px-4 py-6 font-mono text-xs md:text-sm font-bold shadow-[4px_4px_0px_0px_#000000] -rotate-1 relative">
-                <div className="absolute top-0 right-0 bg-black text-white px-2 py-0.5 text-[8px] uppercase tracking-wider">
-                  PREDIKSI MASA DEPAN SURAM
-                </div>
-                "{data.paylater_doom.doom_prediction}"
-              </div>
-
-              <div className="mt-4 font-mono text-[9px] text-zinc-500 leading-tight font-bold border-l-4 border-neo-orange pl-3">
-                Disclaimer: Bunga paylater di atas dihitung berdasarkan simulasi satir yang sering kali mencerminkan
-                kenyataan pahit lapangan fintech pinjol Indonesia. Jangan ditiru di rumah!
-              </div>
-            </div>
+          <div className="bg-black text-neo-lime border-4 border-black p-4 font-mono font-black text-2xl md:text-3xl text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,0.15)] md:rotate-2">
+            {data.harga_formatted}
           </div>
         </motion.div>
-      )}
+
+        {/* TILE 1: Sarcasm Score Meter (Left 4 columns) */}
+        <motion.div
+          variants={itemVariants}
+          className="col-span-1 md:col-span-4 bg-white text-black border-4 border-black p-6 shadow-neo flex flex-col items-center justify-center text-center relative"
+        >
+          <div className="absolute top-0 right-0 bg-black text-white border-b-4 border-l-4 border-black px-3 py-1 font-mono text-[9px] font-black uppercase">
+            IMPULSIVE SCORE
+          </div>
+
+          <h3 className="font-archivo text-lg uppercase tracking-tight mb-4 mt-2">SKOR IMPULSIF</h3>
+
+          {/* Chunky neo-brutalist custom circular gauge progress representation */}
+          <div className="relative w-40 h-40 flex items-center justify-center border-4 border-black bg-zinc-50 shadow-[4px_4px_0px_0px_#000000] rounded-none mb-4">
+            <div className="absolute inset-2 border-4 border-dashed border-black rounded-none" />
+
+            {/* Dynamic color fill box that shifts height depending on score */}
+            <div
+              className={`absolute bottom-0 left-0 right-0 transition-all duration-1000 ${getScoreColor(data.sarcasm_score)}`}
+              style={{ height: `${data.sarcasm_score}%` }}
+            />
+
+            <span className="relative font-mono font-black text-5xl md:text-6xl tracking-tighter mix-blend-difference text-white z-10 select-none">
+              {data.sarcasm_score}%
+            </span>
+          </div>
+
+          <div className="font-mono text-xs text-zinc-500 font-bold">
+            {data.sarcasm_score >= 80 ? (
+              <span className="text-neo-red uppercase font-black tracking-wider animate-pulse flex items-center gap-1 justify-center">
+                <AlertTriangle className="w-4 h-4" /> SERET DOMPET LU ADANYA!
+              </span>
+            ) : data.sarcasm_score >= 50 ? (
+              <span className="text-neo-orange uppercase font-black tracking-wider">⚠️ AGAK MAKSA SIH</span>
+            ) : (
+              <span className="text-emerald-600 uppercase font-black tracking-wider">✅ AMAN AJA INI MAH</span>
+            )}
+          </div>
+        </motion.div>
+
+        {/* TILE 2: Sarcasm Reality check review (Right 8 columns) */}
+        <motion.div
+          variants={itemVariants}
+          className="col-span-1 md:col-span-8 bg-white text-black border-4 border-black p-6 md:p-8 shadow-neo flex flex-col justify-between relative md:rotate-1"
+        >
+          <div className="absolute top-0 right-0 bg-neo-lime text-black border-b-4 border-l-4 border-black px-4 py-1 font-mono text-[9px] font-black uppercase">
+            TAMPARAN REALITA
+          </div>
+
+          <div className="mb-6 mt-4">
+            {/* Rotated Slanted Sticker declaration */}
+            <div
+              className={`inline-block border-4 border-black px-4 py-1.5 font-archivo text-sm uppercase font-black text-white ${getStickerColor(data.sarcasm_score)} shadow-[4px_4px_0px_0px_#000000] -rotate-3 mb-5`}
+            >
+              ✨ {data.vibe_status} ✨
+            </div>
+
+            <div className="bg-black text-white border-4 border-black p-5 font-mono text-sm md:text-base md:leading-relaxed font-bold relative min-h-[120px]">
+              {/* Speach bubble pointer triangle */}
+              <div className="absolute -left-4 top-8 w-0 h-0 border-t-[10px] border-t-transparent border-r-[16px] border-r-black border-b-[10px] border-b-transparent hidden md:block" />
+              "{data.tamparan_sarkas}"
+            </div>
+          </div>
+
+          <div className="font-mono text-[10px] text-zinc-500 font-bold flex items-center justify-between">
+            <span>🎯 KATEGORI DOSA: GEN-Z DISASTER</span>
+            <span>INDONESIAN CONTEXT APPLIED</span>
+          </div>
+        </motion.div>
+
+        {/* TILE 3: Food Equivalents list cards (Full 12 columns in grid layout) */}
+        <motion.div
+          variants={itemVariants}
+          className="col-span-1 md:col-span-12 bg-white text-black border-4 border-black p-6 shadow-neo"
+        >
+          <h3 className="font-archivo text-xl md:text-2xl uppercase text-black tracking-tight mb-6 text-center select-none border-b-4 border-dashed border-black pb-4">
+            🍲 MENDING BELI MAKANAN LOKAL COY!
+          </h3>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {/* Dynamic Food Equivalent Cards */}
+            {([
+              {
+                key: "ayam_geprek" as const,
+                name: data.equivalent_names?.ayam_geprek || "Ayam Geprek",
+                count: data.equivalent_lokal.ayam_geprek,
+                price: data.equivalent_prices?.ayam_geprek || 15000,
+                badgeBg: "bg-neo-lime",
+                badgeText: "",
+                unit: "PORSI",
+                subtitle: (name: string, count: number) => `Bisa buat porsi ${name} selama ${count} hari penuh!`,
+              },
+              {
+                key: "kopi_susu" as const,
+                name: data.equivalent_names?.kopi_susu || "Es Kopi Susu",
+                count: data.equivalent_lokal.kopi_susu,
+                price: data.equivalent_prices?.kopi_susu || 8000,
+                badgeBg: "bg-neo-purple text-white",
+                badgeText: "",
+                unit: "CUP",
+                subtitle: (name: string, count: number) => `Bisa menyuplai ${name} sebanyak ${count} cup kafein!`,
+              },
+              {
+                key: "seblak" as const,
+                name: data.equivalent_names?.seblak || "Seblak Komplit",
+                count: data.equivalent_lokal.seblak,
+                price: data.equivalent_prices?.seblak || 12000,
+                badgeBg: "bg-neo-orange text-white",
+                badgeText: "",
+                unit: "PORSI",
+                subtitle: (name: string, count: number) => `Bisa menyelamatkan nafsu makan ${name} sebanyak ${count} porsi!`,
+              },
+            ]).map((food) => {
+              const { Icon, bgColor, textColor } = getFoodIcon(food.name);
+              return (
+                <div key={food.key} className="bg-neo-creme text-black border-4 border-black p-5 shadow-neo hover:-translate-y-1 transition-all select-none">
+                  <div className="flex justify-between items-start">
+                    <span className="font-archivo text-xs uppercase tracking-wider text-zinc-500">
+                      {food.name}
+                    </span>
+                    <span className={`px-2 py-0.5 border border-black font-mono text-[9px] font-bold ${food.badgeBg}`}>
+                      @Rp{food.price.toLocaleString("id-ID")}
+                    </span>
+                  </div>
+
+                  <div className="my-4 flex items-center justify-between">
+                    {/* Dynamic Tabler Icon */}
+                    <div className={`${bgColor} p-3 border-2 border-black rounded-none`}>
+                      <Icon className={`w-10 h-10 ${textColor}`} strokeWidth={2} />
+                    </div>
+                    <div className="text-right">
+                      <span className="font-mono font-black text-4xl md:text-5xl tracking-tighter">
+                        {food.count}
+                      </span>
+                      <span className="font-mono text-xs font-bold block text-zinc-500 uppercase leading-none mt-1">
+                        {food.unit}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="font-mono text-[10px] text-zinc-600 font-bold border-t border-dashed border-black pt-2 text-center leading-snug">
+                    {food.subtitle(food.name, food.count)}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        {/* TILE 4: PAYLATER DOOM SIMULATION SHEET (Conditional) */}
+        {data.paylater_doom && (
+          <motion.div
+            variants={itemVariants}
+            className="col-span-1 md:col-span-12 bg-white text-black border-4 border-black p-6 shadow-neo relative overflow-hidden"
+          >
+            {/* Doom loop stripe background */}
+            <div className="absolute top-0 right-0 bg-neo-orange text-white border-b-4 border-l-4 border-black px-4 py-1 font-mono text-[9px] font-black uppercase tracking-wider animate-pulse">
+              🚨 LAPORAN KEPUNAHAN FINANSIAL
+            </div>
+
+            <h3 className="font-archivo text-xl md:text-2xl uppercase tracking-tight mb-4 mt-2 flex items-center gap-1.5 text-neo-orange leading-none">
+              💸 DETIL PAYLATER DOOM LOOP ({data.paylater_doom.months} Bulan)
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+              {/* Left table stats 5 columns */}
+              <div className="md:col-span-5 bg-zinc-50 border-4 border-black p-4 font-mono text-xs shadow-[4px_4px_0px_0px_#000000]">
+                <div className="flex justify-between border-b-2 border-black pb-2 mb-2 font-black text-[11px] text-zinc-500 uppercase">
+                  <span>RINCIAN BIAYA</span>
+                  <span>NOMINAL</span>
+                </div>
+                <div className="space-y-1.5 font-bold">
+                  <div className="flex justify-between">
+                    <span>Harga Pokok:</span>
+                    <span>{data.harga_formatted}</span>
+                  </div>
+                  <div className="flex justify-between text-neo-orange">
+                    <span>Admin Platform (10%):</span>
+                    <span>Rp{data.paylater_doom.admin_fee.toLocaleString("id-ID")}</span>
+                  </div>
+                  <div className="flex justify-between text-neo-orange">
+                    <span>Bunga Flat (4%/bln):</span>
+                    <span>Rp{data.paylater_doom.total_interest.toLocaleString("id-ID")}</span>
+                  </div>
+                  <div className="flex justify-between border-t-2 border-dashed border-black pt-2 font-black text-sm">
+                    <span>TOTAL UTANG:</span>
+                    <span>Rp{data.paylater_doom.total_payment.toLocaleString("id-ID")}</span>
+                  </div>
+                </div>
+
+                <div className="mt-4 bg-black text-neo-lime border-2 border-black p-2.5 text-center text-xs font-black uppercase flex items-center justify-center gap-1">
+                  <Coins className="w-4 h-4 text-neo-lime shrink-0" />
+                  CICILAN: Rp{data.paylater_doom.monthly_payment.toLocaleString("id-ID")}/BLN
+                </div>
+              </div>
+
+              {/* Right predictions 7 columns */}
+              <div className="md:col-span-7 h-full flex flex-col justify-between">
+                <div className="bg-neo-red text-white border-4 border-black px-4 py-6 font-mono text-xs md:text-sm font-bold shadow-[4px_4px_0px_0px_#000000] -rotate-1 relative">
+                  <div className="absolute top-0 right-0 bg-black text-white px-2 py-0.5 text-[8px] uppercase tracking-wider">
+                    PREDIKSI MASA DEPAN SURAM
+                  </div>
+                  "{data.paylater_doom.doom_prediction}"
+                </div>
+
+                <div className="mt-4 font-mono text-[9px] text-zinc-500 leading-tight font-bold border-l-4 border-neo-orange pl-3">
+                  Disclaimer: Bunga paylater di atas dihitung berdasarkan simulasi satir yang sering kali mencerminkan
+                  kenyataan pahit lapangan fintech pinjol Indonesia. Jangan ditiru di rumah!
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
       </div>
 
       {/* FOOTER ACTIONS: Share, PDF Download & Start New Scan */}

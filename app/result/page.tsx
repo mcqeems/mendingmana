@@ -100,12 +100,29 @@ export default function ResultPage() {
       </main>
 
       {/* FOOTER SECTION */}
-      <footer className="max-w-4xl w-full mx-auto border-t-4 border-black mt-12 pt-6 pb-4 text-center md:text-left select-none">
-        <p className="font-archivo text-xs uppercase tracking-tight">© 2026 MENDINGMANA.AI</p>
-        <p className="font-mono text-[9px] text-zinc-500 font-semibold mt-1">
-          Dosa keuanganmu telah tercatat di server kami dan dibagikan secara acak ke jin penglaris. Mending tobat
-          sebelum seblak mengambil alih isi dompetmu.
-        </p>
+      <footer className="max-w-4xl w-full mx-auto border-t-4 border-black mt-12 pt-6 pb-4 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left select-none">
+        <div>
+          <p className="font-archivo text-sm uppercase tracking-tight">© 2026 MENDINGMANA.AI</p>
+          <p className="font-mono text-[10px] text-zinc-400 font-semibold mt-1">
+            Built for #JuaraVibeCoding Submission. No wallet was harmed during roasting.
+          </p>
+        </div>
+        <p className="font-mono text-[10px] text-zinc-400 font-semibold mt-1">By Mcqeems.</p>
+        {/* <div className="flex gap-2">
+          <a
+            href="https://github.com"
+            target="_blank"
+            className="bg-black text-white hover:bg-neo-lime hover:text-black border-2 border-black p-1.5 text-xs font-mono font-bold tracking-tight uppercase transition-all"
+          >
+            GitHub
+          </a>
+          <a
+            href="#"
+            className="bg-black text-white hover:bg-neo-orange border-2 border-black p-1.5 text-xs font-mono font-bold tracking-tight uppercase transition-all"
+          >
+            Lapor Polisi Tabungan
+          </a>
+        </div> */}
       </footer>
     </div>
   );
