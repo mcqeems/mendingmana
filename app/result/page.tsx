@@ -56,8 +56,8 @@ export default function ResultPage() {
         </button>
 
         <div onClick={handleGoBack} className="bg-black p-4 hover:rotate-1 cursor-pointer transition-all">
-          <h1 className="font-archivo text-xl md:text-2xl tracking-tighter uppercase leading-none text-neo-creme  hover:text-neo-orange select-none transition-colors">
-            Mending<span className="text-neo-lime">Mana</span>.ai
+          <h1 className="font-archivo text-xl md:text-2xl tracking-tighter uppercase leading-none text-neo-lime hover:text-neo-orange select-none transition-colors">
+            Mending<span className="text-neo-creme">Mana</span>.ai
           </h1>
         </div>
 
@@ -103,11 +103,11 @@ export default function ResultPage() {
       <footer className="max-w-4xl w-full mx-auto border-t-4 border-black mt-12 pt-6 pb-4 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left select-none">
         <div>
           <p className="font-archivo text-sm uppercase tracking-tight">© 2026 MENDINGMANA.AI</p>
-          <p className="font-mono text-[10px] text-zinc-400 font-semibold mt-1">
+          <p className="font-mono text-[10px] text-zinc-500 font-semibold mt-1">
             Built for #JuaraVibeCoding Submission. No wallet was harmed during roasting.
           </p>
         </div>
-        <p className="font-mono text-[10px] text-zinc-400 font-semibold mt-1">By Mcqeems.</p>
+        <p className="font-mono text-[10px] text-zinc-500 font-semibold mt-1">By Mcqeems.</p>
         {/* <div className="flex gap-2">
           <a
             href="https://github.com"

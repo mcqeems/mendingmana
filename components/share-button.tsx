@@ -29,17 +29,44 @@ Mendingan mana? Uang segitu setara dengan:
 TAMPARAN REALITA:
 "${data.tamparan_sarkas}"
 
-${data.paylater_doom ? `💸 PLAN DEBT DOOM LOOP (${data.paylater_doom.months} Bulan):
+${
+  data.paylater_doom
+    ? `💸 PLAN DEBT DOOM LOOP (${data.paylater_doom.months} Bulan):
 Cicilan/bulan: Rp${data.paylater_doom.monthly_payment.toLocaleString("id-ID")}
 Total bunga riil fiktif: Rp${data.paylater_doom.total_interest.toLocaleString("id-ID")}
-"${data.paylater_doom.doom_prediction}"\n` : ""}
-Cek kelemahan finansialmu sekarang di: https://mendingmana.ai`;
+"${data.paylater_doom.doom_prediction}"\n`
+    : ""
+}`;
 
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(shareText);
         setCopied(true);
         playRetroSound("success");
         setTimeout(() => setCopied(false), 2000);
+      } else {
+        // Fallback for insecure contexts (such as raw local network IPs)
+        const textArea = document.createElement("textarea");
+        textArea.value = shareText;
+        textArea.style.position = "fixed";
+        textArea.style.top = "0";
+        textArea.style.left = "0";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+          const successful = document.execCommand("copy");
+          if (successful) {
+            setCopied(true);
+            playRetroSound("success");
+            setTimeout(() => setCopied(false), 2000);
+          } else {
+            console.error("Insecure context fallback: copy command failed");
+          }
+        } catch (err) {
+          console.error("Insecure context fallback: failed to copy", err);
+        }
+        document.body.removeChild(textArea);
       }
     } catch (err) {
       playRetroSound("buzz");
@@ -54,7 +81,7 @@ Cek kelemahan finansialmu sekarang di: https://mendingmana.ai`;
     >
       {copied ? (
         <>
-          <Check className="w-5 h-5 text-neo-lime shrink-0" /> 
+          <Check className="w-5 h-5 text-neo-lime shrink-0" />
           LAPORAN BERHASIL DISALIN!
         </>
       ) : (

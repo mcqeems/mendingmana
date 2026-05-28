@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { playRetroSound } from "@/lib/audio";
-import { UploadCloud, FileImage, ClipboardSignature, Landmark, Flame, ArrowRight } from "lucide-react";
+import { UploadCloud, FileImage, ClipboardSignature, Landmark, Flame, ArrowRight, Frown, X, Info } from "lucide-react";
 
 const LOADING_STEPS = [
   "Mengendus bau-bau keputusan impulsif...",
@@ -65,6 +65,7 @@ export default function UploadZone() {
   const [isLoading, setIsLoading] = useState(false);
   const [loadingTextIndex, setLoadingTextIndex] = useState(0);
   const [errorMsg, setErrorMsg] = useState("");
+  const [isApiErrorOpen, setIsApiErrorOpen] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -131,6 +132,9 @@ export default function UploadZone() {
     playRetroSound("click");
     setFile(null);
     setPreviewUrl(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
   };
 
   // Submit scan to Gemini API
@@ -139,6 +143,7 @@ export default function UploadZone() {
     setIsLoading(true);
     setErrorMsg("");
     setLoadingTextIndex(0);
+    let isApiCall = false;
 
     try {
       if (isPaylater) {
@@ -207,6 +212,7 @@ export default function UploadZone() {
       }
 
       // API request
+      isApiCall = true;
       const response = await fetch("/api/vibe-check", {
         method: "POST",
         body: formData,
@@ -231,6 +237,9 @@ export default function UploadZone() {
       playRetroSound("buzz");
       setErrorMsg(err.message || "Ada error tak terduga pas meracik roasting-an!");
       setIsLoading(false);
+      if (isApiCall) {
+        setIsApiErrorOpen(true);
+      }
     }
   };
 
@@ -273,6 +282,77 @@ export default function UploadZone() {
         )}
       </AnimatePresence>
 
+      <AnimatePresence>
+        {isApiErrorOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            {/* Dark heavy background overlay */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.85 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsApiErrorOpen(false)}
+              className="absolute inset-0 bg-black"
+            />
+
+            {/* Warning Poster Modal */}
+            <motion.div
+              initial={{ scale: 0.8, y: 50, rotate: -5, opacity: 0 }}
+              animate={{ scale: 1, y: 0, rotate: 1, opacity: 1 }}
+              exit={{ scale: 0.8, y: 50, rotate: -5, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="relative w-full max-w-md bg-neo-red text-white border-4 border-black p-6 md:p-8 shadow-neo-white z-10 flex flex-col items-center text-center neo-skew-2"
+            >
+              {/* Sticker alert sign */}
+              <div className="absolute -top-6 bg-neo-lime text-black border-4 border-black font-archivo text-sm px-4 py-1 uppercase tracking-wider -rotate-6 shadow-[4px_4px_0px_0px_#000000]">
+                TOKEN HABIS, BESTIE!
+              </div>
+
+              {/* Close button with shake hover */}
+              <button
+                onClick={() => {
+                  playRetroSound("click");
+                  setIsApiErrorOpen(false);
+                }}
+                className="absolute top-3 right-3 bg-white text-black border-2 border-black p-1 hover:bg-neo-lime hover:rotate-90 hover:scale-110 active:scale-95 transition-all cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="mt-4 mb-4 bg-black text-neo-lime p-3 border-4 border-black rounded-none">
+                <Frown className="w-12 h-12 mx-auto animate-bounce text-neo-lime" />
+              </div>
+
+              <h3 className="font-archivo text-xl md:text-2xl tracking-tight leading-snug uppercase mb-4 text-neo-lime">
+                Mohon maaf kami tidak bisa melanjutkan pelayanan ini.
+              </h3>
+
+              <div className="bg-white text-black border-4 border-black px-4 py-6 font-mono font-bold text-xs md:text-sm text-left mb-6 relative shadow-neo">
+                <div className="absolute top-0 right-0 bg-neo-purple text-white px-2 py-0.5 text-[9px] uppercase leading-none border-b-2 border-l-2 border-black font-sans font-black">
+                  GEMINI LIMIT
+                </div>
+                Developer hanya memakai API gratisan dari Gemini dan sekarang sudah habis jadi mohon bersabar ya bestie hehe, kalo ada yang berminat buat support aplikasi ini bisa japri mimin ya <a href="https://qeem.site" target="_blank" rel="noopener noreferrer" className="underline font-black text-neo-purple hover:text-black transition-colors">disini</a>.
+              </div>
+
+              <div className="flex flex-col gap-3 w-full">
+                <button
+                  onClick={() => {
+                    playRetroSound("success");
+                    setIsApiErrorOpen(false);
+                  }}
+                  className="w-full bg-neo-lime text-black border-4 border-black font-archivo py-3 px-4 uppercase text-xs md:text-sm tracking-tight shadow-[4px_4px_0px_0px_#000000] hover:shadow-none hover:translate-x-1 hover:translate-y-1 active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
+                >
+                  😭 SIAP BESTIE, AKU SABAR
+                </button>
+              </div>
+
+              <div className="mt-5 text-[10px] font-mono text-zinc-300 flex items-center justify-center gap-1">
+                <Info className="w-3.5 h-3.5" /> MendingMana.ai: Penyelamat Keuangan Impulsif Gen-Z
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
       <div className="bg-white text-black border-4 border-black p-6 md:p-8 shadow-neo relative">
         {/* Decorative corner tag */}
         <div className="absolute top-0 right-0 bg-neo-purple text-white border-b-4 border-l-4 border-black px-4 py-1.5 font-mono text-xs uppercase tracking-wider font-black">
@@ -280,7 +360,7 @@ export default function UploadZone() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex gap-2 mb-6 mt-6">
+        <div className="flex flex-col sm:flex-row gap-2 mb-6 mt-6">
           <button
             onClick={() => {
               playRetroSound("click");

@@ -46,7 +46,7 @@ export default function RemDarurat() {
             <h2 className="font-archivo text-xl md:text-3xl tracking-tight leading-none uppercase">
               🚨 REM DARURAT FINANSIAL 🚨
             </h2>
-            <p className="font-mono text-xs md:text-sm text-neo-lime mt-1 font-bold">
+            <p className="inline-block bg-black text-neo-lime font-mono text-[10px] md:text-xs px-2 py-0.5 mt-1.5 font-bold uppercase border-2 border-black shadow-[2px_2px_0px_0px_#000000]">
               [ PENCET INI SEBELUM CHECKOUT BIAR TOBAT! ]
             </p>
           </div>

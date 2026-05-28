@@ -25,10 +25,10 @@ export default function Home() {
             💥 INDONESIAN GEN-Z FINANCIAL SATIRE
           </div>
 
-          <h1 className="font-archivo text-5xl md:text-7xl tracking-tighter leading-none uppercase text-neo-lime border-4 border-black bg-black p-3 inline-block shadow-[6px_6px_0px_0px_#FFFFFF] -rotate-1 select-none">
+          <h1 className="font-archivo text-3xl sm:text-5xl md:text-7xl tracking-tighter leading-none uppercase text-neo-lime border-4 border-black bg-black p-3 inline-block shadow-[6px_6px_0px_0px_#FFFFFF] -rotate-1 select-none">
             Mending<span className="text-white">Mana</span>.ai
           </h1>
-          <p className="font-mono text-xs md:text-sm text-zinc-400 mt-3 font-semibold max-w-md">
+          <p className="font-mono text-xs md:text-sm text-zinc-600 mt-3 font-semibold max-w-md">
             Ubah pengeluaran impulsif & cicilan paylater-mu menjadi satuan Kurs Pangan Mahasiswa Kosan!
           </p>
         </div>
@@ -195,11 +195,11 @@ export default function Home() {
       <footer className="max-w-4xl w-full mx-auto border-t-4 border-black mt-12 pt-6 pb-4 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left select-none">
         <div>
           <p className="font-archivo text-sm uppercase tracking-tight">© 2026 MENDINGMANA.AI</p>
-          <p className="font-mono text-[10px] text-zinc-400 font-semibold mt-1">
+          <p className="font-mono text-[10px] text-zinc-500 font-semibold mt-1">
             Built for #JuaraVibeCoding Submission. No wallet was harmed during roasting.
           </p>
         </div>
-        <p className="font-mono text-[10px] text-zinc-400 font-semibold mt-1">By Mcqeems.</p>
+        <p className="font-mono text-[10px] text-zinc-500 font-semibold mt-1">By Mcqeems.</p>
         {/* <div className="flex gap-2">
           <a
             href="https://github.com"
